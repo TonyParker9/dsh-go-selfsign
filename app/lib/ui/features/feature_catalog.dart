@@ -448,33 +448,54 @@ final _sectionsWithoutAndroid = <FeatureSection>[
 /// The section the host's plugin panels join.
 String get pluginFeatureSection => appL10n.catalogPlugins;
 
-/// What 精简模式's 社区 takes out of 全部功能.
-const _communityItems = {'forum', 'community'};
+/// What 精简模式's features take out of 全部功能.
+const _slimFeatureOfItem = <String, SlimFeature>{
+  'skills': SlimFeature.skills,
+  'schedules': SlimFeature.schedules,
+  'plugins': SlimFeature.plugins,
+  'cordis': SlimFeature.plugins,
+  'agent-team': SlimFeature.agentTeam,
+  'forum': SlimFeature.community,
+  'community': SlimFeature.community,
+  'ds-bot': SlimFeature.dsBot,
+  'share-profile': SlimFeature.shareReplay,
+  'web': SlimFeature.web,
+  'system-actions': SlimFeature.systemActions,
+};
 
-/// [sections] without the forum and the groups.
-List<FeatureSection> _withoutCommunity(List<FeatureSection> sections) => [
-  for (final section in sections)
-    if (section.items.any((item) => _communityItems.contains(item.id)))
-      FeatureSection.localized(
-        section.titleIn,
-        [
-          for (final item in section.items)
-            if (!_communityItems.contains(item.id)) item,
-        ],
-        note: section.note,
-        id: section.id,
-      )
-    else
-      section,
-];
+/// [sections] without the cards 精简模式 put away; a section left empty goes.
+List<FeatureSection> _withoutHidden(List<FeatureSection> sections, SlimModeState slim) {
+  bool hidden(FeatureItem item) {
+    final feature = _slimFeatureOfItem[item.id];
+    return feature != null && !slim.shows(feature);
+  }
+
+  return [
+    for (final section in sections)
+      if (!section.items.any(hidden))
+        section
+      else if (section.items.any((item) => !hidden(item)))
+        FeatureSection.localized(
+          section.titleIn,
+          [
+            for (final item in section.items)
+              if (!hidden(item)) item,
+          ],
+          note: section.note,
+          id: section.id,
+        ),
+  ];
+}
 
 /// 全部功能's sections, with an entry per plugin panel the host has (`main`)
-/// at the end of 插件, and without 社区 when 精简模式 put it away. Exactly
+/// at the end of 插件, and without the cards 精简模式 put away (社区, 插件,
+/// 技能, 自动化任务, 智能体团队, 系统操作, 网页版, 分享回放, DS Bot). Exactly
 /// [featureSections] without either (on Android).
 final featureSectionsProvider = Provider.autoDispose<List<FeatureSection>>((ref) {
   final base = ref.watch(androidSystemFeaturesProvider) ? featureSections : _sectionsWithoutAndroid;
-  final community = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.community)));
-  final sections = community ? base : _withoutCommunity(base);
+  final slim = ref.watch(slimModeProvider);
+  final sections = _withoutHidden(base, slim);
+  if (!slim.shows(SlimFeature.plugins)) return sections;
   final plan = ref.watch(seatPlanProvider(const SeatRequest(slot: Slots.main, placement: SeatPlacement.page)));
   final items = plan.visible;
   if (items.isEmpty) return sections;

@@ -26771,6 +26771,60 @@ class L10nEn extends L10n {
   String get slimCommunityDetail => 'The forum and the groups';
 
   @override
+  String get slimPlugins => 'Plugins & extensions';
+
+  @override
+  String get slimAgentTeam => 'Agent teams';
+
+  @override
+  String get slimSkills => 'Skills';
+
+  @override
+  String get slimSchedules => 'Automated tasks';
+
+  @override
+  String get slimLinuxEnv => 'Linux environment';
+
+  @override
+  String get slimSystemActions => 'System actions';
+
+  @override
+  String get slimWeb => 'Web mode & web app';
+
+  @override
+  String get slimShareReplay => 'Sharing & replay';
+
+  @override
+  String get slimDsBot => 'DS Bot';
+
+  @override
+  String get slimPluginsDetail => 'The plugins page and market, plugin tools and plugin settings';
+
+  @override
+  String get slimAgentTeamDetail => 'The agent teams page and the team entry in the chat header';
+
+  @override
+  String get slimSkillsDetail => 'The skills page inside a chat';
+
+  @override
+  String get slimSchedulesDetail => 'The automated tasks page and the task clock in the chat header';
+
+  @override
+  String get slimLinuxEnvDetail => 'The local Linux environment entry';
+
+  @override
+  String get slimSystemActionsDetail => 'The system actions page and the entry in the ＋ panel';
+
+  @override
+  String get slimWebDetail => 'Home switch, mode sheet, sidebar and web entries in All features';
+
+  @override
+  String get slimShareReplayDetail => 'My shared links and share settings';
+
+  @override
+  String get slimDsBotDetail => 'The DS Bot row in the drawer and its page';
+
+  @override
   String get slimStepTitle => 'Keep it simple?';
 
   @override

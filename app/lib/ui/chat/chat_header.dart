@@ -15,6 +15,7 @@ import '../../l10n/l10n.dart';
 import '../../state/agents_state.dart' show headerAgentsProvider;
 import '../../state/header_schedule_state.dart';
 import '../../state/sessions_state.dart' show currentSessionProvider;
+import '../../state/slim_mode_state.dart';
 import '../agents/header_agents.dart';
 import '../common/fluid_bits.dart';
 import '../common/progressive_blur.dart';
@@ -158,7 +159,10 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
     final titleFloor = _titleFloor(context, statusStyle);
     // The schedule clock widens the pill by this much over its plain right
     // padding, while the bar can afford it (see [_HeaderRow]).
-    final scheduled = widget.dshSession && ref.watch(headerSchedulesProvider.select((s) => s.shown));
+    final scheduled =
+        widget.dshSession &&
+        ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.schedules))) &&
+        ref.watch(headerSchedulesProvider.select((s) => s.shown));
     final clockExtra = scheduled ? HeaderScheduleCap.extraFor(pillHeight) : 0.0;
     // Wide windows: next to the rail (it has its own ≡) the key goes, and ≡
     // says what it does there (fold or unfold the list).

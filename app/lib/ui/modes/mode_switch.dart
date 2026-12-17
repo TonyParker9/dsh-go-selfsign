@@ -105,6 +105,7 @@ class ModeSheet extends ConsumerWidget {
     final startup = ref.watch(appModeProvider.select((s) => s.startup));
     // 精简模式 leaves out the modes put away; a launch into one of them opens 工作.
     final modes = ref.watch(slimModeProvider.select((s) => s.modes));
+    final web = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.web)));
     String subtitle(AppMode mode) => switch (mode) {
       AppMode.work => l10n.modeWorkSubtitle,
       AppMode.companion => l10n.companionEntrySubtitle,
@@ -146,22 +147,23 @@ class ModeSheet extends ConsumerWidget {
                   ),
                   // 网页界面 is how the home looks rather than a fourth mode: one row
                   // under them, so the drawer needs no key of its own for it.
-                  SheetGroup(
-                    margin: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 0, SheetTitleBar.inset, 12),
-                    children: [
-                      SettingsTile(
-                        key: const ValueKey('mode-web'),
-                        icon: AppIcons.web,
-                        tinted: false,
-                        title: l10n.webSwitchToWeb,
-                        subtitle: l10n.hubInterfaceWebHint,
-                        onTap: () {
-                          Navigator.of(context).popUntil((route) => route.isFirst);
-                          unawaited(ref.read(uiModeProvider.notifier).set(UiMode.web));
-                        },
-                      ),
-                    ],
-                  ),
+                  if (web)
+                    SheetGroup(
+                      margin: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 0, SheetTitleBar.inset, 12),
+                      children: [
+                        SettingsTile(
+                          key: const ValueKey('mode-web'),
+                          icon: AppIcons.web,
+                          tinted: false,
+                          title: l10n.webSwitchToWeb,
+                          subtitle: l10n.hubInterfaceWebHint,
+                          onTap: () {
+                            Navigator.of(context).popUntil((route) => route.isFirst);
+                            unawaited(ref.read(uiModeProvider.notifier).set(UiMode.web));
+                          },
+                        ),
+                      ],
+                    ),
                   SheetGroup(
                     margin: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 0, SheetTitleBar.inset, 12),
                     children: [

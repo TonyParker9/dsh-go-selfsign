@@ -20,6 +20,7 @@ import '../../state/drawer_view_state.dart' show drawerSelectionProvider;
 import '../../state/quick_panel_state.dart';
 import '../../state/agent_backend_state.dart';
 import '../../state/sessions_state.dart' show currentSessionProvider;
+import '../../state/slim_mode_state.dart';
 import '../bots/bot_alerts.dart';
 import '../common/fluid_bits.dart' show FluidFadeIn;
 import '../chat/agent_chat_screen.dart';
@@ -448,7 +449,9 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                               onSearch: _search,
                               onHost: () =>
                                   showHostSheet(context, onManage: () => _openDestination(DrawerDestination.remote)),
-                              onWeb: () => _openDestination(DrawerDestination.web),
+                              onWeb: ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.web)))
+                                  ? () => _openDestination(DrawerDestination.web)
+                                  : null,
                               onSettings: () => _openDestination(DrawerDestination.settings),
                             ),
                             panel: !layout.panelAvailable

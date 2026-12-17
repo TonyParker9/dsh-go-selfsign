@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../state/chat_reveal.dart';
 import '../../state/quick_panel_state.dart';
+import '../../state/slim_mode_state.dart';
 import '../common/pressable.dart';
 import '../session/agent_conversation_panel.dart';
 import '../session/conversation_overview.dart' show ConversationPanelClose;
@@ -40,6 +41,13 @@ extension DrawerDestinationLook on DrawerDestination {
     DrawerDestination.features => l10n.hubSettingsAllFeatures,
   };
 }
+
+/// Whether 精简模式 leaves [destination] in 快捷入口 (网页 and 插件 entries go).
+bool destinationShown(SlimModeState slim, DrawerDestination destination) => switch (destination) {
+  DrawerDestination.web => slim.shows(SlimFeature.web),
+  DrawerDestination.plugins => slim.shows(SlimFeature.plugins),
+  _ => true,
+};
 
 class QuickPanel extends ConsumerWidget {
   const QuickPanel({
@@ -81,6 +89,7 @@ class QuickPanel extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final items = ref.watch(quickPanelProvider.select((p) => p.items));
+    final slim = ref.watch(slimModeProvider);
     // A turn picked in its trajectory (here, or on the page opened over it):
     // the chat is where it is read.
     ref.listen(chatRevealProvider, (_, reveal) {
@@ -118,7 +127,9 @@ class QuickPanel extends ConsumerWidget {
                 child: ListView(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   children: [
-                    for (final destination in items) _Row(destination: destination, onTap: () => onOpen(destination)),
+                    for (final destination in items)
+                      if (destinationShown(slim, destination))
+                        _Row(destination: destination, onTap: () => onOpen(destination)),
                   ],
                 ),
               ),

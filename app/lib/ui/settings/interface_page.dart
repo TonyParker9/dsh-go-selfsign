@@ -57,6 +57,7 @@ class InterfacePage extends ConsumerWidget {
     final quickPanel = ref.watch(quickPanelProvider);
     final startup = ref.watch(appModeProvider.select((s) => s.startup));
     final modes = ref.watch(slimModeProvider.select((s) => s.modes));
+    final web = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.web)));
     final os = ref.watch(operatingSystemProvider);
     final sounds = os != 'ohos';
     return AppPage.list(
@@ -81,27 +82,28 @@ class InterfacePage extends ConsumerWidget {
               ),
             ],
           ),
-        SettingsSection(
-          title: l10n.hubInterfaceHome,
-          spot: Spots.uiMode,
-          children: [
-            for (final m in UiMode.values)
-              Semantics(
-                checked: m == mode,
-                inMutuallyExclusiveGroup: true,
-                child: SettingsTile(
-                  key: ValueKey('ui-mode-${m.name}'),
-                  title: m.label,
-                  subtitle: m == UiMode.web ? l10n.hubInterfaceWebHint : null,
-                  trailing: SizedBox.square(
-                    dimension: 32,
-                    child: Icon(m == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
+        if (web)
+          SettingsSection(
+            title: l10n.hubInterfaceHome,
+            spot: Spots.uiMode,
+            children: [
+              for (final m in UiMode.values)
+                Semantics(
+                  checked: m == mode,
+                  inMutuallyExclusiveGroup: true,
+                  child: SettingsTile(
+                    key: ValueKey('ui-mode-${m.name}'),
+                    title: m.label,
+                    subtitle: m == UiMode.web ? l10n.hubInterfaceWebHint : null,
+                    trailing: SizedBox.square(
+                      dimension: 32,
+                      child: Icon(m == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
+                    ),
+                    onTap: () => choose(context, ref, m),
                   ),
-                  onTap: () => choose(context, ref, m),
                 ),
-              ),
-          ],
-        ),
+            ],
+          ),
         SettingsSection(
           title: l10n.hubStartPage,
           children: [
@@ -113,25 +115,26 @@ class InterfacePage extends ConsumerWidget {
             ),
           ],
         ),
-        SettingsSection(
-          title: l10n.commonWeb,
-          spot: Spots.webApp,
-          children: [
-            SettingsTile(
-              spot: Spots.openWeb,
-              // The active host's DSH Web; in 网页模式 it is the home underneath.
-              onTap: () => mode == UiMode.web
-                  ? Navigator.of(context, rootNavigator: true).popUntil((route) => route.isFirst)
-                  : openDshWeb(context, ref),
-            ),
-            SettingsSwitchTile(
-              spot: Spots.webPhoneLayout,
-              subtitle: l10n.hubSettingsWebPhoneLayoutHint,
-              value: settings.webPhoneLayout,
-              onChanged: (v) => unawaited(ref.read(settingsProvider.notifier).setWebPhoneLayout(v)),
-            ),
-          ],
-        ),
+        if (web)
+          SettingsSection(
+            title: l10n.commonWeb,
+            spot: Spots.webApp,
+            children: [
+              SettingsTile(
+                spot: Spots.openWeb,
+                // The active host's DSH Web; in 网页模式 it is the home underneath.
+                onTap: () => mode == UiMode.web
+                    ? Navigator.of(context, rootNavigator: true).popUntil((route) => route.isFirst)
+                    : openDshWeb(context, ref),
+              ),
+              SettingsSwitchTile(
+                spot: Spots.webPhoneLayout,
+                subtitle: l10n.hubSettingsWebPhoneLayoutHint,
+                value: settings.webPhoneLayout,
+                onChanged: (v) => unawaited(ref.read(settingsProvider.notifier).setWebPhoneLayout(v)),
+              ),
+            ],
+          ),
         SettingsSection(
           title: l10n.hubSettingsChat,
           children: [

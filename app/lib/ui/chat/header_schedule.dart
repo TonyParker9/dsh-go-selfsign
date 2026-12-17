@@ -21,6 +21,7 @@ import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/connection_state.dart';
 import '../../state/header_schedule_state.dart';
+import '../../state/slim_mode_state.dart';
 import '../../state/schedule_editor_state.dart';
 import '../common/app_sheet.dart';
 import '../common/empty_view.dart';
@@ -113,8 +114,9 @@ class _HeaderScheduleCapState extends ConsumerState<HeaderScheduleCap> with _Ret
   @override
   Widget build(BuildContext context) {
     final schedules = ref.watch(headerSchedulesProvider);
+    final shown = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.schedules)));
     final Widget child;
-    if (!schedules.shown) {
+    if (!schedules.shown || !shown) {
       stopRetick();
       child = const SizedBox(key: ValueKey('plain'), width: HeaderScheduleCap.padding);
     } else {

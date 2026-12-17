@@ -32,6 +32,7 @@ import '../../../state/hosts_state.dart';
 import '../../../state/phone_state.dart';
 import '../../../state/session_modes.dart';
 import '../../../state/settings_state.dart';
+import '../../../state/slim_mode_state.dart';
 import '../../../state/system_actions_state.dart';
 import '../../common/app_sheet.dart';
 import '../../common/list_page_row.dart';
@@ -192,7 +193,7 @@ class _PlusRoot extends ConsumerWidget {
             ],
           ),
         ),
-        if (dsh) const _PluginTools(),
+        if (dsh && ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.plugins)))) const _PluginTools(),
         if (sessionId != null || contextUse.fraction != null) ...[
           const SizedBox(height: 16),
           _ThisChatCard(sessionId: sessionId, contextUse: contextUse),
@@ -200,6 +201,7 @@ class _PlusRoot extends ConsumerWidget {
         if (phoneOn) ...[const SizedBox(height: 24), const _PhoneCard()],
         if (dsh &&
             ref.watch(operatingSystemProvider) == 'ohos' &&
+            ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.systemActions))) &&
             ref.watch(systemActionsProvider.select((s) => s.enabled))) ...[
           const SizedBox(height: 24),
           const _SystemActionsCard(),

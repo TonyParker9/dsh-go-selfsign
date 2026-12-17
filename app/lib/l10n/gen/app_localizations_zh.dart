@@ -25430,6 +25430,60 @@ class L10nZh extends L10n {
   String get slimCommunityDetail => '论坛和交流群';
 
   @override
+  String get slimPlugins => '插件与扩展';
+
+  @override
+  String get slimAgentTeam => '智能体团队';
+
+  @override
+  String get slimSkills => '技能';
+
+  @override
+  String get slimSchedules => '自动化任务';
+
+  @override
+  String get slimLinuxEnv => 'Linux 环境';
+
+  @override
+  String get slimSystemActions => '系统操作';
+
+  @override
+  String get slimWeb => '网页模式与网页版';
+
+  @override
+  String get slimShareReplay => '分享与回放';
+
+  @override
+  String get slimDsBot => 'DS Bot';
+
+  @override
+  String get slimPluginsDetail => '插件页与插件市场、插件工具和插件设置';
+
+  @override
+  String get slimAgentTeamDetail => '智能体团队页和对话顶栏的团队入口';
+
+  @override
+  String get slimSkillsDetail => '对话里的技能页';
+
+  @override
+  String get slimSchedulesDetail => '自动化任务页和对话顶栏的任务时钟';
+
+  @override
+  String get slimLinuxEnvDetail => '本机 Linux 环境入口';
+
+  @override
+  String get slimSystemActionsDetail => '系统操作页和输入框＋面板里的入口';
+
+  @override
+  String get slimWebDetail => '主页切换、模式菜单、侧栏和全部功能里的网页版入口';
+
+  @override
+  String get slimShareReplayDetail => '我的分享链接和分享配置';
+
+  @override
+  String get slimDsBotDetail => '侧栏的 DS Bot 入口和它的页面';
+
+  @override
   String get slimStepTitle => '要精简一点吗？';
 
   @override

@@ -262,17 +262,51 @@ class _SettingsSearchPageState extends ConsumerState<SettingsSearchPage> {
 
 typedef _IndexKey = ({bool androidFeatures, String locale});
 
+/// The web rows 精简模式's 网页模式 / 网页版 takes out of settings search.
+const _webSpotIds = {'ui-mode', 'web-app', 'open-web', 'web-phone-layout'};
+
+/// [spots] without what 精简模式 put away: its pages (and their entries and
+/// rows), 分享配置 and the web rows on 界面.
+List<SettingSpot> _slimSpots(Iterable<SettingSpot> spots, SlimModeState slim) {
+  bool hidden(SettingSpot spot) {
+    final page = spot.page;
+    final opens = spot.opens;
+    bool on(SettingsPageId id) => page == id || opens == id;
+    if (!slim.shows(SlimFeature.plugins) &&
+        (on(SettingsPageId.plugins) || on(SettingsPageId.pluginInventory))) {
+      return true;
+    }
+    if (!slim.shows(SlimFeature.systemActions) && on(SettingsPageId.systemActions)) return true;
+    if (!slim.shows(SlimFeature.linuxEnv) && on(SettingsPageId.linuxEnvironment)) return true;
+    if (!slim.shows(SlimFeature.shareReplay) &&
+        (on(SettingsPageId.sharedLinks) || spot.id == Spots.shareConfig.id)) {
+      return true;
+    }
+    if (!slim.shows(SlimFeature.web) && _webSpotIds.contains(spot.id)) return true;
+    return false;
+  }
+
+  return [
+    for (final spot in spots)
+      if (!hidden(spot)) spot,
+  ];
+}
+
 /// Catalog or language changes rebuild the index; query edits do not.
 /// Older plugin titles use AppLocale.current even when passed a locale.
 final _searchIndexProvider = Provider.autoDispose.family<SettingsSearchIndex, _IndexKey>(
-  (ref, key) => SettingsSearchIndex(
-    spots: [...SettingsIndex.spots, ...ref.watch(_pluginSpotsProvider)],
-    features: ref.watch(featureSectionsProvider),
-    zh: lookupL10n(AppLocale.zhCN),
-    en: lookupL10n(AppLocale.en),
-    androidFeatures: key.androidFeatures,
-    ios: ref.watch(operatingSystemProvider) == 'ios',
-  ),
+  (ref, key) {
+    final slim = ref.watch(slimModeProvider);
+    final pluginSpots = slim.shows(SlimFeature.plugins) ? ref.watch(_pluginSpotsProvider) : const <SettingSpot>[];
+    return SettingsSearchIndex(
+      spots: _slimSpots([...SettingsIndex.spots, ...pluginSpots], slim),
+      features: ref.watch(featureSectionsProvider),
+      zh: lookupL10n(AppLocale.zhCN),
+      en: lookupL10n(AppLocale.en),
+      androidFeatures: key.androidFeatures,
+      ios: ref.watch(operatingSystemProvider) == 'ios',
+    );
+  },
 );
 
 /// A plugin's own settings form, found once the host has said it has one,

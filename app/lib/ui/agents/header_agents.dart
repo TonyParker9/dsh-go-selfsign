@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../state/agents_state.dart';
 import '../../state/sessions_state.dart';
+import '../../state/slim_mode_state.dart';
 import '../common/fluid_bits.dart';
 import '../common/status_dot.dart';
 import '../theme/app_icons.dart';
@@ -86,8 +87,9 @@ class HeaderTrailingSlot extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final current = ref.watch(_currentAgentsProvider);
     final agents = current?.$2;
-    final key = agents == null ? null : HeaderAgentsKey(sessionId: current!.$1, agents: agents);
-    final showsKey = agents != null && (agents.hasTeam || agents.children > 0);
+    final teamShown = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.agentTeam)));
+    final key = agents == null ? null : HeaderAgentsKey(sessionId: current!.$1, agents: agents, teamShown: teamShown);
+    final showsKey = agents != null && ((agents.hasTeam && teamShown) || agents.children > 0);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -165,10 +167,14 @@ class HeaderBackPill extends StatelessWidget {
 /// also uses in a narrow header: glyph + count). A breathing dot on the glyph
 /// while any of them runs.
 class HeaderAgentsKey extends StatelessWidget {
-  const HeaderAgentsKey({super.key, required this.sessionId, required this.agents});
+  const HeaderAgentsKey({super.key, required this.sessionId, required this.agents, this.teamShown = true});
 
   final String sessionId;
   final HeaderAgents agents;
+
+  /// False when 精简模式 put 智能体团队 away: the team entry opens the
+  /// lineage sheet instead of the team page, and only subagents count.
+  final bool teamShown;
 
   static const height = 44.0;
   static const padding = 14.0;
@@ -178,7 +184,7 @@ class HeaderAgentsKey extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final team = agents.hasTeam ? agents.team : null;
+    final team = agents.hasTeam && teamShown ? agents.team : null;
     final count = agents.children;
     final running = agents.running > 0;
     final label = team != null

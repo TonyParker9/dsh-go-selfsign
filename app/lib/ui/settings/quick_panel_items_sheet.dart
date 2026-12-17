@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/quick_panel_state.dart';
+import '../../state/slim_mode_state.dart';
 import '../common/app_sheet.dart';
 import '../common/list_page_row.dart';
 import '../common/sheet_title_bar.dart';
@@ -28,16 +29,25 @@ class QuickPanelItemsSheet extends ConsumerStatefulWidget {
 }
 
 class _QuickPanelItemsSheetState extends ConsumerState<QuickPanelItemsSheet> {
-  /// Every destination as the rows stand: what's stored first, in its order,
-  /// then the rest. Only the ticked ones' order is stored.
-  late final List<DrawerDestination> _rows = [
-    ...ref.read(quickPanelProvider).items,
-    for (final d in DrawerDestination.values)
-      if (!ref.read(quickPanelProvider).items.contains(d)) d,
-  ];
-  late final Set<DrawerDestination> _ticked = {...ref.read(quickPanelProvider).items};
+  /// Every destination 精简模式 leaves, as the rows stand: what's stored
+  /// first, in its order, then the rest. Only the ticked ones' order is
+  /// stored; the ones it put away keep their place.
+  late final List<DrawerDestination> _rows = () {
+    final stored = ref.read(quickPanelProvider).items;
+    final slim = ref.read(slimModeProvider);
+    return [
+      for (final d in stored)
+        if (destinationShown(slim, d)) d,
+      for (final d in DrawerDestination.values)
+        if (!stored.contains(d) && destinationShown(slim, d)) d,
+    ];
+  }();
+  late final Set<DrawerDestination> _ticked = {...ref.read(quickPanelProvider).items.where(_rows.contains)};
+  late final Set<DrawerDestination> _putAway = {...ref.read(quickPanelProvider).items.where((d) => !_rows.contains(d))};
 
-  void _save() => unawaited(ref.read(quickPanelProvider.notifier).setItems(_rows.where(_ticked.contains).toList()));
+  void _save() => unawaited(
+    ref.read(quickPanelProvider.notifier).setItems([..._rows.where(_ticked.contains), ..._putAway]),
+  );
 
   void _toggle(DrawerDestination destination) {
     setState(() => _ticked.contains(destination) ? _ticked.remove(destination) : _ticked.add(destination));

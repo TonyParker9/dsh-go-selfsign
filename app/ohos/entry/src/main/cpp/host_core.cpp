@@ -301,6 +301,7 @@ void Host::Start(HostOptions options, StartNode start_node, StopNode stop_node) 
 #endif
   File(options.runtime_root, "runtime/ohos/capabilities/index.mjs");
   File(options.runtime_root, "runtime/bridge/dsh-go-bridge/lib/index.js");
+  File(options.runtime_root, "runtime/engine-auth/index.mjs");
   File(options.runtime_root, "runtime/ohos/process/child-process.mjs");
   std::lock_guard<std::mutex> lock(mutex_);
   Require(!state_.consumed, "ERR_OHOS_HOST_ALREADY_STARTED", "Restart the application before starting Node again");
@@ -358,6 +359,8 @@ void Host::Run(HostOptions options, StartNode start_node) {
 #if !defined(DSH_IOS_HOST)
         ",\"config\":{\"appExecHosts\":true}"
 #endif
+        "},"
+        "{\"id\":\"dsh-app-auth\",\"name\":" + Json(File(options.runtime_root, "runtime/engine-auth/index.mjs")) +
         "}]}]\n");
     int code;
     {

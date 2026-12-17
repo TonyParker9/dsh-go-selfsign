@@ -30,8 +30,8 @@ import 'runtime_choice.dart' show RuntimeOptionCard;
 ///                                                    返回
 /// ```
 ///
-/// 完整 is chosen to begin with, so 继续 changes nothing; on the second page
-/// nothing is ticked until the person ticks it.
+/// 精简 is chosen to begin with and everything on the second page is ticked,
+/// so 继续 then 收起所选 puts away everything 精简模式 can; 完整 keeps all.
 class SlimStepPage extends ConsumerStatefulWidget {
   const SlimStepPage({super.key, required this.onDone});
 
@@ -42,9 +42,9 @@ class SlimStepPage extends ConsumerStatefulWidget {
 }
 
 class _SlimStepPageState extends ConsumerState<SlimStepPage> {
-  bool _slim = false;
+  bool _slim = true;
   bool _picking = false;
-  final _away = <SlimFeature>{};
+  final _away = <SlimFeature>{...SlimFeature.values};
 
   void _continue() {
     if (_slim) return setState(() => _picking = true);

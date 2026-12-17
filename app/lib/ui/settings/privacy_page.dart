@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../state/credential_recovery.dart';
 import '../../state/engine_settings_state.dart';
+import '../../state/slim_mode_state.dart';
 import '../engine_settings/namespace_copy.dart';
 import '../phone/phone_control_screen.dart';
 import '../engine_settings/schema_form.dart';
@@ -30,16 +31,18 @@ class PrivacyPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final engine = ref.watch(engineSettingsProvider).value;
+    final share = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.shareReplay)));
     return AppPage.list(
       title: l10n.hubPrivacy,
       children: [
-        SettingsSection(
-          title: l10n.hubPrivacySharing,
-          children: [
-            const HostedLinksSettingsTile(icon: false),
-            SettingsTile(spot: Spots.shareConfig, onTap: () => unawaited(showShareProfileSheet(context))),
-          ],
-        ),
+        if (share)
+          SettingsSection(
+            title: l10n.hubPrivacySharing,
+            children: [
+              const HostedLinksSettingsTile(icon: false),
+              SettingsTile(spot: Spots.shareConfig, onTap: () => unawaited(showShareProfileSheet(context))),
+            ],
+          ),
         if (ref.watch(credentialsUnreadableProvider).value ?? false)
           SettingsSection(
             title: l10n.harmonyCredentialsSection,

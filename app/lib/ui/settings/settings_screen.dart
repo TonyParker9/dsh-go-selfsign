@@ -200,7 +200,7 @@ class SettingsScreen extends ConsumerWidget {
                 value: text(phoneValue, color: phoneValue == l10n.hubValueOneStep ? colors.warning : null),
                 onTap: () => _push(context, const PhoneControlScreen()),
               )
-            else
+            else if (slim.shows(SlimFeature.systemActions))
               SettingsTile(
                 icon: AppIcons.phoneControl,
                 tint: SettingsHues.abilities,
@@ -223,21 +223,23 @@ class SettingsScreen extends ConsumerWidget {
               spot: SettingsIndex.entry(SettingsPageId.media),
               onTap: () => _push(context, const MediaSettingsPage()),
             ),
-            if (ref.watch(operatingSystemProvider) == 'ohos') const LinuxEnvironmentTile(tint: SettingsHues.abilities),
-            SettingsTile(
-              icon: AppIcons.plugin,
-              tint: SettingsHues.abilities,
-              spot: SettingsIndex.entry(SettingsPageId.plugins),
-              value: plugins == null || plugins == 0
-                  ? null
-                  : Text(
-                      l10n.hubValuePlugins(plugins),
-                      style: AppType.tabular(Theme.of(context).textTheme.bodyMedium!),
-                    ),
-              onTap: () => _push(context, const PluginsScreen()),
-            ),
+            if (ref.watch(operatingSystemProvider) == 'ohos' && slim.shows(SlimFeature.linuxEnv))
+              const LinuxEnvironmentTile(tint: SettingsHues.abilities),
+            if (slim.shows(SlimFeature.plugins))
+              SettingsTile(
+                icon: AppIcons.plugin,
+                tint: SettingsHues.abilities,
+                spot: SettingsIndex.entry(SettingsPageId.plugins),
+                value: plugins == null || plugins == 0
+                    ? null
+                    : Text(
+                        l10n.hubValuePlugins(plugins),
+                        style: AppType.tabular(Theme.of(context).textTheme.bodyMedium!),
+                      ),
+                onTap: () => _push(context, const PluginsScreen()),
+              ),
             // The plugins' own settings sections, when the host has any.
-            ...pluginSettingsTiles(ref, tint: SettingsHues.abilities),
+            if (slim.shows(SlimFeature.plugins)) ...pluginSettingsTiles(ref, tint: SettingsHues.abilities),
           ],
         ),
         SettingsSection(

@@ -33,6 +33,34 @@ enum SlimFeature {
 
   /// 社区: the forum and the groups.
   community,
+
+  /// 插件与扩展: 插件页 (installed and market), plugin tools and their settings.
+  plugins,
+
+  /// 智能体团队: the team page and the header's team entry.
+  agentTeam,
+
+  /// 技能: the skills page.
+  skills,
+
+  /// 自动化任务: the schedules page and the chat header's schedule clock.
+  schedules,
+
+  /// Linux 环境: the local Linux environment page.
+  linuxEnv,
+
+  /// 系统操作: its settings page and the ＋ panel's entry.
+  systemActions,
+
+  /// 网页模式 / 网页版: the home switch, mode sheet, quick panel, rail and
+  /// 全部功能 entries.
+  web,
+
+  /// 分享回放: 我的分享链接 and 分享配置.
+  shareReplay,
+
+  /// DS Bot: the drawer row and its page.
+  dsBot,
 }
 
 class SlimModeState {
@@ -60,7 +88,10 @@ class SlimModeState {
 }
 
 class SlimModeController extends Notifier<SlimModeState> {
-  static const key = 'slim_mode.hidden';
+  /// v2: this build's own default — everything 精简模式 can put away starts
+  /// put away. The old key's (possibly empty) choice is not read, so an
+  /// upgraded install gets the new default.
+  static const key = 'slim_mode.hidden.v2';
 
   late Future<void> _loaded;
 
@@ -74,13 +105,17 @@ class SlimModeController extends Notifier<SlimModeState> {
   }
 
   Future<void> _load() async {
-    var hidden = const <SlimFeature>{};
+    // No stored choice yet: everything this build can put away starts put away.
+    var hidden = SlimFeature.values.toSet();
     try {
       final prefs = await SharedPreferences.getInstance();
-      final names = SlimFeature.values.asNameMap();
-      hidden = {for (final name in prefs.getStringList(key) ?? const <String>[]) ?names[name]};
+      final stored = prefs.getStringList(key);
+      if (stored != null) {
+        final names = SlimFeature.values.asNameMap();
+        hidden = {for (final name in stored) ?names[name]};
+      }
     } catch (_) {
-      // No preferences backend (tests) or an unreadable store: everything shows.
+      // No preferences backend (tests): the default above stays.
     }
     // A choice made while reading back wins over the stored value.
     if (ref.mounted && !state.loaded) state = SlimModeState(hidden: hidden, loaded: true);

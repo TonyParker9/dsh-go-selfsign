@@ -46686,6 +46686,114 @@ abstract class L10n {
   /// **'论坛和交流群'**
   String get slimCommunityDetail;
 
+  /// No description provided for @slimPlugins.
+  ///
+  /// In zh, this message translates to:
+  /// **'插件与扩展'**
+  String get slimPlugins;
+
+  /// No description provided for @slimAgentTeam.
+  ///
+  /// In zh, this message translates to:
+  /// **'智能体团队'**
+  String get slimAgentTeam;
+
+  /// No description provided for @slimSkills.
+  ///
+  /// In zh, this message translates to:
+  /// **'技能'**
+  String get slimSkills;
+
+  /// No description provided for @slimSchedules.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动化任务'**
+  String get slimSchedules;
+
+  /// No description provided for @slimLinuxEnv.
+  ///
+  /// In zh, this message translates to:
+  /// **'Linux 环境'**
+  String get slimLinuxEnv;
+
+  /// No description provided for @slimSystemActions.
+  ///
+  /// In zh, this message translates to:
+  /// **'系统操作'**
+  String get slimSystemActions;
+
+  /// No description provided for @slimWeb.
+  ///
+  /// In zh, this message translates to:
+  /// **'网页模式与网页版'**
+  String get slimWeb;
+
+  /// No description provided for @slimShareReplay.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享与回放'**
+  String get slimShareReplay;
+
+  /// No description provided for @slimDsBot.
+  ///
+  /// In zh, this message translates to:
+  /// **'DS Bot'**
+  String get slimDsBot;
+
+  /// No description provided for @slimPluginsDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'插件页与插件市场、插件工具和插件设置'**
+  String get slimPluginsDetail;
+
+  /// No description provided for @slimAgentTeamDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'智能体团队页和对话顶栏的团队入口'**
+  String get slimAgentTeamDetail;
+
+  /// No description provided for @slimSkillsDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'对话里的技能页'**
+  String get slimSkillsDetail;
+
+  /// No description provided for @slimSchedulesDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动化任务页和对话顶栏的任务时钟'**
+  String get slimSchedulesDetail;
+
+  /// No description provided for @slimLinuxEnvDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'本机 Linux 环境入口'**
+  String get slimLinuxEnvDetail;
+
+  /// No description provided for @slimSystemActionsDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'系统操作页和输入框＋面板里的入口'**
+  String get slimSystemActionsDetail;
+
+  /// No description provided for @slimWebDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'主页切换、模式菜单、侧栏和全部功能里的网页版入口'**
+  String get slimWebDetail;
+
+  /// No description provided for @slimShareReplayDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的分享链接和分享配置'**
+  String get slimShareReplayDetail;
+
+  /// No description provided for @slimDsBotDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'侧栏的 DS Bot 入口和它的页面'**
+  String get slimDsBotDetail;
+
   /// No description provided for @slimStepTitle.
   ///
   /// In zh, this message translates to:

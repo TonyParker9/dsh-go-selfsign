@@ -503,6 +503,9 @@ def assemble(args):
             composer.add(source, bridge_prefix, 'bridge-dependencies', destination)
         for name in ('package.json', 'cordis.patch.yml', 'PDF-DEPENDENCY.md'):
             composer.add(bridge / name, repo, 'repository', (bridge / name).relative_to(repo).as_posix())
+        auth = repo / 'app/assets/engine/auth'
+        for source in records(auth):
+            composer.add(source, repo, 'repository', 'runtime/engine-auth/' + source.relative_to(auth).as_posix())
         for row in deletion['files']:
             composer.add(deletion_root / row['file'], deletion_root, 'generated-ohos-deletion', row['destination'])
         for name in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):

@@ -19,6 +19,15 @@ extension SlimFeatureText on SlimFeature {
     SlimFeature.pets => AppIcons.pet,
     SlimFeature.whaleIsland => AppIcons.whaleIsland,
     SlimFeature.community => AppIcons.community,
+    SlimFeature.plugins => AppIcons.plugin,
+    SlimFeature.agentTeam => AppIcons.team,
+    SlimFeature.skills => AppIcons.skill,
+    SlimFeature.schedules => AppIcons.automation,
+    SlimFeature.linuxEnv => AppIcons.terminal,
+    SlimFeature.systemActions => AppIcons.phoneControl,
+    SlimFeature.web => AppIcons.webApp,
+    SlimFeature.shareReplay => AppIcons.shareConfig,
+    SlimFeature.dsBot => AppIcons.bot,
   };
 
   String title(L10n l10n) => switch (this) {
@@ -27,6 +36,15 @@ extension SlimFeatureText on SlimFeature {
     SlimFeature.pets => l10n.slimPets,
     SlimFeature.whaleIsland => l10n.slimWhaleIsland,
     SlimFeature.community => l10n.hubSettingsCommunity,
+    SlimFeature.plugins => l10n.slimPlugins,
+    SlimFeature.agentTeam => l10n.slimAgentTeam,
+    SlimFeature.skills => l10n.slimSkills,
+    SlimFeature.schedules => l10n.slimSchedules,
+    SlimFeature.linuxEnv => l10n.slimLinuxEnv,
+    SlimFeature.systemActions => l10n.slimSystemActions,
+    SlimFeature.web => l10n.slimWeb,
+    SlimFeature.shareReplay => l10n.slimShareReplay,
+    SlimFeature.dsBot => l10n.slimDsBot,
   };
 
   /// One line on what goes with it.
@@ -36,6 +54,15 @@ extension SlimFeatureText on SlimFeature {
     SlimFeature.pets => l10n.slimPetsDetail,
     SlimFeature.whaleIsland => l10n.slimWhaleIslandDetail,
     SlimFeature.community => l10n.slimCommunityDetail,
+    SlimFeature.plugins => l10n.slimPluginsDetail,
+    SlimFeature.agentTeam => l10n.slimAgentTeamDetail,
+    SlimFeature.skills => l10n.slimSkillsDetail,
+    SlimFeature.schedules => l10n.slimSchedulesDetail,
+    SlimFeature.linuxEnv => l10n.slimLinuxEnvDetail,
+    SlimFeature.systemActions => l10n.slimSystemActionsDetail,
+    SlimFeature.web => l10n.slimWebDetail,
+    SlimFeature.shareReplay => l10n.slimShareReplayDetail,
+    SlimFeature.dsBot => l10n.slimDsBotDetail,
   };
 }
 
